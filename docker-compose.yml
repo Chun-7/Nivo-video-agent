@@ -1,0 +1,24 @@
+# 固定项目名，支持从全中文的 Windows 目录执行 docker compose。
+name: nivo
+services:
+  nivo:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${VIDEO_AGENT_PORT:-8561}:8561"
+    volumes:
+      # 独立保存草稿、任务与上传素材，避免覆盖原生 Windows 版工作区。
+      - workspace:/var/lib/nivo
+      - type: bind
+        source: ${NIVO_EXPORT_DIR:-./成片}
+        target: /exports
+      - type: bind
+        source: ${NIVO_MUSIC_DIR:-./音乐}
+        target: /app/音乐
+        read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  workspace:

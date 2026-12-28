@@ -1,0 +1,21 @@
+[project]
+name = "nivo-video-agent"
+version = "1.0.0"
+description = "Windows 本地分镜与视频制作工作台"
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+dependencies = [
+    "streamlit==1.66.1",
+    "requests==2.33.1",
+    "pillow==13.0.0",
+]
+
+[tool.uv]
+package = false
+required-version = ">=0.13.9"
+environments = ["sys_platform == 'win32' and platform_machine == 'AMD64'"]
+
+[[tool.uv.index]]
+name = "pypi"
+url = "https://pypi.org/simple"
+default = true
